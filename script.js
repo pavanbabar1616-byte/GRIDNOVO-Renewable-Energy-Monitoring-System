@@ -373,6 +373,18 @@ function downloadCSV(feeds) {
     document.body.removeChild(a);
     window.URL.revokeObjectURL(url);
 }
+function setLanguage() {
+    const map = {
+        en: "English",
+        hi: "Hindi",
+        bn: "Bengali",
+        ta: "Tamil",
+        te: "Telugu",
+        or: "Odia"
+    };
+    const langCode = document.getElementById('languageSelect').value;
+    alert(`Language set to: ${map[langCode]}`);
+}
 
 // Initialize dashboard
 document.addEventListener('DOMContentLoaded', function() {
@@ -380,3 +392,95 @@ document.addEventListener('DOMContentLoaded', function() {
     fetchData();
     setInterval(fetchData, 30000); // Update every 30 seconds
 });
+const yesterday = { temp: 28, hum: 60, air: 35 };
+      const today     = { temp: 30, hum: 55, air: 32 };
+      const tomorrow  = { temp: 31, hum: 50, air: 30 };
+
+      function updateWeather() {
+        document.getElementById('yTemp').textContent = `${yesterday.temp} °C`;
+        document.getElementById('yHum').textContent  = `${yesterday.hum} %`;
+        document.getElementById('yAir').textContent  = `${yesterday.air} μg/m³`;
+
+        document.getElementById('tTemp').textContent = `${today.temp} °C`;
+        document.getElementById('tHum').textContent  = `${today.hum} %`;
+        document.getElementById('tAir').textContent  = `${today.air} μg/m³`;
+
+        document.getElementById('tmTemp').textContent = `${tomorrow.temp} °C`;
+        document.getElementById('tmHum').textContent  = `${tomorrow.hum} %`;
+        document.getElementById('tmAir').textContent  = `${tomorrow.air} μg/m³`;
+      }
+
+      updateWeather();
+
+const translations = {
+  en: {
+    title: "GRIDNOVO",
+    subtitle: "Renewable Energy Monitoring System",
+    realtimeTitle: "Real-Time System Status",
+    chartsTitle: "Environmental & Electrical Parameters",
+    alertsTitle: "System Alerts",
+    weatherTitle: "Weather Status",
+    languageTitle: "Choose a Language"
+  },
+  hi: { // Hindi
+    title: "ग्रिडनोवो",
+    subtitle: "नवीकरणीय ऊर्जा निगरानी प्रणाली",
+    realtimeTitle: "रीयल-टाइम सिस्टम स्थिति",
+    chartsTitle: "पर्यावरण एवं विद्युत मापदंड",
+    alertsTitle: "सिस्टम अलर्ट",
+    weatherTitle: "मौसम स्थिति",
+    languageTitle: "भाषा चुनें"
+  },
+  bn: { // Bengali
+    title: "গ্রিডনোভো",
+    subtitle: "নবায়নযোগ্য শক্তি পর্যবেক্ষণ সিস্টেম",
+    realtimeTitle: "রিয়েল-টাইম সিস্টেম স্ট্যাটাস",
+    chartsTitle: "পরিবেশ ও বৈদ্যুতিক পরামিতি",
+    alertsTitle: "সিস্টেম অ্যালার্ট",
+    weatherTitle: "আবহাওয়া অবস্থা",
+    languageTitle: "ভাষা নির্বাচন করুন"
+  },
+  ta: { // Tamil
+    title: "கிரிட்னோவோ",
+    subtitle: "புதுப்பிக்கத்தக்க ஆற்றல் கண்காணிப்பு அமைப்பு",
+    realtimeTitle: "நேரடி அமைப்பு நிலை",
+    chartsTitle: "சுற்றுச்சூழல் & மின்சார அளவுருக்கள்",
+    alertsTitle: "கணினி எச்சரிக்கைகள்",
+    weatherTitle: "வானிலை நிலை",
+    languageTitle: "மொழியைத் தேர்ந்தெடுக்கவும்"
+  },
+  te: { // Telugu
+    title: "గ్రిడ్‌నోవో",
+    subtitle: "పునరుత్పాదక శక్తి పర్యవేక్షణ వ్యవస్థ",
+    realtimeTitle: "రియల్-టైమ్ సిస్టమ్ స్థితి",
+    chartsTitle: "పర్యావరణ & ఎలక్ట్రికల్ పరామితులు",
+    alertsTitle: "సిస్టమ్ హెచ్చరికలు",
+    weatherTitle: "వాతావరణ స్థితి",
+    languageTitle: "భాషను ఎంచుకోండి"
+  },
+  or: { // Odia
+    title: "ଗ୍ରିଡ୍ନୋଭୋ",
+    subtitle: "ନବୀକରଣଯୋଗ୍ୟ ଉର୍ଜା ନୀରୀକ୍ଷଣ ପ୍ରଣାଳୀ",
+    realtimeTitle: "ତୁରନ୍ତ ସିଷ୍ଟମ୍ ସ୍ଥିତି",
+    chartsTitle: "ପରିବେଶିକ ଓ ବିଦ୍ୟୁତ ପାରାମିଟର",
+    alertsTitle: "ସିଷ୍ଟମ୍ ସତର୍କତା",
+    weatherTitle: "ଆବହାବାଣୀ ସ୍ଥିତି",
+    languageTitle: "ଭାଷା ଚୟନ କରନ୍ତୁ"
+  }
+};
+
+// main function to switch language
+function setLanguage() {
+  const langCode = document.getElementById('languageSelect').value;
+  const dict = translations[langCode] || translations.en;
+
+  // loop through keys and update matching element IDs
+  Object.keys(dict).forEach(key => {
+    const el = document.getElementById(key);
+    if (el) el.firstChild.nodeValue = dict[key]; // update only text, keep nested spans/icons
+  });
+}
+
+// auto-update when dropdown changes
+document.getElementById('languageSelect').addEventListener('change', setLanguage);
+
