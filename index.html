@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GRIDNOVO - Renewable Energy Monitoring</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+</head> -->
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>GRIDNOVO – Renewable Energy Monitoring</title>
+    <link rel="icon" type="image/png" href="logo.png">
+
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+</head>
+
+<body data-theme="light">
+    <div class="container">
+        <!-- Header Section -->
+        <div class="header">
+            <div class="header-left">
+                
+                <h1><img src="logo.png" alt="GRID NOVO ENERGY" class="logo">GRIDNOVO</h1>
+                <p>Renewable Energy Monitoring System <span class="status-indicator"></span></p>
+            </div>
+            <div class="header-right">
+                <button class="theme-toggle" onclick="toggleTheme()">🌙 Dark Mode</button>
+                <button class="export-btn" onclick="exportAllData()">📊 Export Data</button>
+            </div>
+        </div>
+
+        <!-- Real-time Data Section -->
+        <div class="realtime-section">
+            <h2 class="section-title">Real-Time System Status</h2>
+            <div class="realtime-grid">
+                <div class="data-card">
+                    <div class="data-label">Energy Consumed</div>
+                    <div class="data-value" id="energyConsumed">--</div>
+                    <div class="data-unit">kWh</div>
+                    <div class="data-trend trend-up" id="consumedTrend">
+                        <span>↗</span> <span id="consumedChange">--</span>
+                    </div>
+                </div>
+                <div class="data-card">
+                    <div class="data-label">Energy Generated</div>
+                    <div class="data-value" id="energyGenerated">--</div>
+                    <div class="data-unit">kWh</div>
+                    <div class="data-trend trend-up" id="generatedTrend">
+                        <span>↗</span> <span id="generatedChange">--</span>
+                    </div>
+                </div>
+                <div class="data-card">
+                    <div class="data-label">Battery Level</div>
+                    <div class="data-value" id="batteryLevel">--</div>
+                    <div class="data-unit">%</div>
+                    <div class="data-trend" id="batteryTrend">
+                        <span id="batteryIcon">-</span> <span id="batteryChange">--</span>
+                    </div>
+                </div>
+                <div class="data-card">
+                    <div class="data-label">System Efficiency</div>
+                    <div class="data-value" id="systemEfficiency">--</div>
+                    <div class="data-unit">%</div>
+                    <div class="data-trend trend-up" id="efficiencyTrend">
+                        <span>↗</span> <span id="efficiencyChange">--</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Charts Section -->
+        <div class="charts-section">
+            <h2 class="section-title">Environmental & Electrical Parameters</h2>
+            <div class="charts-grid">
+                <div class="chart-container">
+                    <div class="chart-header">
+                        <div class="chart-title">Temperature (°C)</div>
+                        <button class="chart-export" onclick="exportThingSpeakChart(1, 'temperature')">Export from ThingSpeak</button>
+                    </div>
+                    <canvas id="tempChart"></canvas>
+                </div>
+                <div class="chart-container">
+                    <div class="chart-header">
+                        <div class="chart-title">Humidity (%)</div>
+                        <button class="chart-export" onclick="exportThingSpeakChart(2, 'humidity')">Export from ThingSpeak</button>
+                    </div>
+                    <canvas id="humidityChart"></canvas>
+                </div>
+                <div class="chart-container">
+                    <div class="chart-header">
+                        <div class="chart-title">Voltage (V)</div>
+                        <button class="chart-export" onclick="exportThingSpeakChart(3, 'voltage')">Export from ThingSpeak</button>
+                    </div>
+                    <canvas id="voltageChart"></canvas>
+                </div>
+                <div class="chart-container">
+                    <div class="chart-header">
+                        <div class="chart-title">Current (A)</div>
+                        <button class="chart-export" onclick="exportThingSpeakChart(4, 'current')">Export from ThingSpeak</button>
+                    </div>
+                    <canvas id="currentChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- Alerts Section -->
+        <div class="alerts-section">
+            <h2 class="section-title">System Alerts</h2>
+            <div id="alertsContainer">
+                <div class="alert normal">
+                    <span class="alert-icon">⏳</span>
+                    <span>Loading system status...</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="last-update">
+            Last updated: <span id="lastUpdate">--</span>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
