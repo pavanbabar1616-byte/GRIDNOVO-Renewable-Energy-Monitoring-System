@@ -24,18 +24,38 @@
         <div class="header">
             <div class="header-left">
                 
-                <h1><img src="logo.png" alt="GRID NOVO ENERGY" class="logo">GRIDNOVO</h1>
-                <p>Renewable Energy Monitoring System <span class="status-indicator"></span></p>
-            </div>
-            <div class="header-right">
-                <button class="theme-toggle" onclick="toggleTheme()">🌙 Dark Mode</button>
-                <button class="export-btn" onclick="exportAllData()">📊 Export Data</button>
-            </div>
-        </div>
+                <h1 id="title"><img src="logo.png" class="logo">GRIDNOVO</h1>
+                <p id="subtitle">Renewable Energy Monitoring System <span class="status-indicator"></span></p>
 
+            </div>
+            
+           <div class="header-right">
+    <!-- Row for buttons -->
+    <div class="header-buttons">
+        <button class="theme-toggle" onclick="toggleTheme()">🌙 Dark Mode</button>
+        <button class="export-btn" onclick="exportAllData()">📊 Export Data</button>
+    </div>
+
+    <!-- Row for language selector -->
+    <div class="language-box">
+        <label for="languageSelect" class="language-label">Choose a Language</label>
+        <select id="languageSelect" class="language-header">
+            <option value="en">English</option>
+            <option value="hi">Hindi</option>
+            <option value="bn">Bengali</option>
+            <option value="ta">Tamil</option>
+            <option value="te">Telugu</option>
+            <option value="or">Odia</option>
+        </select>
+    </div>
+</div>
+
+            
+        </div>
+        
         <!-- Real-time Data Section -->
         <div class="realtime-section">
-            <h2 class="section-title">Real-Time System Status</h2>
+           <h2 id="realtimeTitle" class="section-title">Real-Time System Status</h2>
             <div class="realtime-grid">
                 <div class="data-card">
                     <div class="data-label">Energy Consumed</div>
@@ -74,7 +94,8 @@
 
         <!-- Charts Section -->
         <div class="charts-section">
-            <h2 class="section-title">Environmental & Electrical Parameters</h2>
+            <h2 id="chartsTitle" class="section-title">Environmental & Electrical Parameters</h2>
+
             <div class="charts-grid">
                 <div class="chart-container">
                     <div class="chart-header">
@@ -109,7 +130,7 @@
 
         <!-- Alerts Section -->
         <div class="alerts-section">
-            <h2 class="section-title">System Alerts</h2>
+            <h2 id="alertsTitle" class="section-title">System Alerts</h2>
             <div id="alertsContainer">
                 <div class="alert normal">
                     <span class="alert-icon">⏳</span>
@@ -118,10 +139,40 @@
             </div>
         </div>
 
+        
+    </div>
+    <div class="weather-section">
+            <h2 id="weatherTitle" class="section-title">Weather Status</h2>
+            <div class="weather-cards">
+                <div class="weather-card">
+                    <h3>Yesterday</h3>
+                    <div class="metric">Temp: <span class="value" id="yTemp">-- °C</span></div>
+                    <div class="metric">Humidity: <span class="value" id="yHum">-- %</span></div>
+                    <div class="metric">Air Quality: <span class="value" id="yAir">-- μg/m³</span></div>
+                </div>
+                <div class="weather-card">
+                    <h3>Today</h3>
+                    <div class="metric">Temp: <span class="value" id="tTemp">-- °C</span></div>
+                    <div class="metric">Humidity: <span class="value" id="tHum">-- %</span></div>
+                    <div class="metric">Air Quality: <span class="value" id="tAir">-- μg/m³</span></div>
+                </div>
+                <div class="weather-card">
+                    <h3>Tomorrow</h3>
+                    <div class="metric">Temp: <span class="value" id="tmTemp">-- °C</span></div>
+                    <div class="metric">Humidity: <span class="value" id="tmHum">-- %</span></div>
+                    <div class="metric">Air Quality: <span class="value" id="tmAir">-- μg/m³</span></div>
+                </div>
+            </div>
+
+            <div style="text-align:center;">
+                <a class="know-more-btn" href="https://www.accuweather.com/" target="_blank" rel="noopener">
+                    Know More
+                </a>
+            </div>
+        </div>
         <div class="last-update">
             Last updated: <span id="lastUpdate">--</span>
         </div>
-    </div>
 
     <script src="script.js"></script>
 </body>
